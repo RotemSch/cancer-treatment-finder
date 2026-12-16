@@ -20,7 +20,9 @@ App.views.login = async function () {
     el("h1", null, "Patient login"),
     el("label", null, "Patient", select),
     el("button", { type: "submit", disabled: !patients.length }, "Show my treatments"),
-    !patients.length && el("p", { class: "muted" }, "No patients yet. Add one from Admin."));
+    !patients.length && el("p", { class: "muted" }, "No patients yet. Add your details below."));
 
-  return [form];
+  const register = el("p", null, "New patient? ", el("a", { href: "#/register" }, "Add your details"));
+
+  return [form, register];
 };

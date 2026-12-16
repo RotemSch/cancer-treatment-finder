@@ -4,6 +4,8 @@
   const routes = {
     "#/": "login",
     "#/patient": "patient",
+    "#/register": "register",
+    "#/profile": "profile",
     "#/admin": "admin",
     "#/admin/patient": "patientForm",
     "#/admin/treatment": "treatmentForm"

@@ -1,3 +1,4 @@
+// Admin pages, plus the patient form that patients also use for themselves.
 (function () {
   const backLink = () => App.el("p", null, App.el("a", { href: "#/admin" }, "← Back to admin"));
 
@@ -52,7 +53,15 @@
     ];
   };
 
-  App.views.patientForm = async function (id) {
+  // Patients registering or editing their own details use the same form as Admin.
+  App.views.register = () => App.views.patientForm(null, true);
+  App.views.profile = async function () {
+    const id = await App.storage.getSession();
+    if (!id) { location.hash = "#/"; return []; }
+    return App.views.patientForm(id, true);
+  };
+
+  App.views.patientForm = async function (id, self) {
     const { el, storage, logic } = App;
     const name = el("input", { type: "text", required: true, autocomplete: "off" });
     const dob = el("input", { type: "text", required: true, placeholder: "mm/dd/yyyy", inputmode: "numeric", autocomplete: "off" });
@@ -60,8 +69,15 @@
     const say = (text, type) => { message.textContent = text; message.className = type; };
 
     const existing = id ? await storage.getPatient(id) : null;
-    if (id && !existing) { location.hash = "#/admin"; return []; }
-    const title = existing ? "Edit patient" : "Add patient";
+    if (id && !existing) { location.hash = self ? "#/" : "#/admin"; return []; }
+    const title = self
+      ? (existing ? "Edit my information" : "New patient")
+      : (existing ? "Edit patient" : "Add patient");
+    // After saving their own details, a patient goes straight to their treatments.
+    const showTreatments = async patientId => {
+      await storage.setSession(patientId);
+      location.hash = "#/patient";
+    };
     const stageInputs = App.seed.cancerTypes.map(c => {
       const input = el("input", { type: "text", autocomplete: "off" });
       return { id: c.id, input, field: el("label", { hidden: true }, `Stage of ${c.name.toLowerCase()}`, input) };
@@ -140,10 +156,12 @@
           const current = await storage.getPatient(id);
           if (!current) return say("This patient was deleted.", "error");
           await storage.savePatient({ ...current, ...details });
+          if (self) return showTreatments(id);
           location.hash = "#/admin";
           return;
         }
-        await storage.savePatient({ ...details, seenTreatmentIds: [] });
+        const saved = await storage.savePatient({ ...details, seenTreatmentIds: [] });
+        if (self) return showTreatments(saved.id);
         form.reset();
         showStageFields();
         surgeryRows.length = 0;
@@ -159,7 +177,7 @@
       eyeField,
       surgeryField,
       el("label", null, "Other previous treatments (one per line)", previous),
-      el("button", { type: "submit" }, existing ? "Save" : title),
+      el("button", { type: "submit" }, existing || self ? "Save" : title),
       message);
 
     if (existing) {
@@ -173,7 +191,9 @@
     }
     form.addEventListener("change", showStageFields);
     showStageFields();
-    return [backLink(), form];
+    if (!self) return [backLink(), form];
+    const back = existing ? ["#/patient", "← Back to my treatments"] : ["#/", "← Back to login"];
+    return [el("p", null, el("a", { href: back[0] }, back[1])), form];
   };
 
   App.views.treatmentForm = async function (id) {

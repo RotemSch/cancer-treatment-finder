@@ -64,7 +64,10 @@ App.views.patient = async function () {
       history.length
         ? el("ul", null, history.map(item => el("li", null, item)))
         : el("p", { class: "muted" }, "None recorded."),
-      el("button", { type: "button", onclick: logout }, "Logout")),
+      el("div", { class: "actions" },
+        el("button", { type: "button", class: "secondary",
+          onclick: () => { location.hash = "#/profile"; } }, "Edit my information"),
+        el("button", { type: "button", onclick: logout }, "Logout"))),
     el("h2", null, `Relevant treatments (${treatments.length})`),
     excluded.length
       ? el("p", { class: "muted" }, `Not listed, because this surgery was already done on the affected eye: ${excluded.join(", ")}.`)
