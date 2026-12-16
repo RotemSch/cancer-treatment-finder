@@ -3,9 +3,8 @@
 (function () {
   const DATA_KEY = "treatmentFinder.data";
   const SESSION_KEY = "treatmentFinder.session";
-  const empty = () => ({ patients: [], treatments: [] });
-
-  const read = () => JSON.parse(localStorage.getItem(DATA_KEY)) || empty();
+  // Until something is saved, the lists come from the data files.
+  const read = () => JSON.parse(localStorage.getItem(DATA_KEY)) || App.initialData();
   const write = data => localStorage.setItem(DATA_KEY, JSON.stringify(data));
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 

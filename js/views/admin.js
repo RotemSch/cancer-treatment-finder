@@ -30,62 +30,6 @@
         el("div", { class: "actions" },
           el("button", { type: "button", onclick: () => { location.hash = "#/admin/patient"; } }, "Add patient"),
           el("button", { type: "button", onclick: () => { location.hash = "#/admin/treatment"; } }, "Add treatment"))),
-      el("section", { class: "card" },
-        el("h2", null, "Test data"),
-        el("div", { class: "actions" }, el("button", {
-          type: "button", class: "secondary",
-          onclick: async () => {
-            for (const sample of App.samplePatients) {
-              const existing = await storage.listPatients();
-              // Earlier versions called the samples "<first name> Sample".
-              const earlierName = `${sample.fullName.split(" ")[0]} Sample`;
-              const names = [sample.fullName, earlierName].map(App.logic.normalizeName);
-              const old = existing.find(p => names.includes(App.logic.normalizeName(p.fullName)));
-              if (!old) await storage.savePatient({ ...sample, seenTreatmentIds: [] });
-              else if (!old.cancerStages) await storage.savePatient({ ...old, ...sample });
-              else {
-                // Bring earlier sample wording up to date; anything edited by hand is kept.
-                const earlier = ["Group D, one eye", "Disease in one eye only, newly diagnosed"];
-                const cancerStages = Object.fromEntries(Object.entries(old.cancerStages).map(
-                  ([id, text]) => [id, earlier.includes(text) ? sample.cancerStages[id] : text]));
-                const fullName = old.fullName === earlierName ? sample.fullName : old.fullName;
-                const upgrade = {};
-                if (old.previousSurgeries === undefined) {
-                  // Surgery lines move from free text to the surgery list.
-                  const moved = ["Enucleation, left eye (2024)", "Enucleation (2022)", "Local resection (2024)",
-                    "Plaque brachytherapy for uveal melanoma (2019)", "Cataract surgery (2025)"];
-                  const kept = (old.previousTreatments || []).filter(line => !moved.includes(line));
-                  upgrade.previousTreatments = [...new Set([...kept, ...sample.previousTreatments])];
-                  upgrade.previousSurgeries = sample.previousSurgeries;
-                  upgrade.affectedEyes = sample.affectedEyes;
-                }
-                await storage.savePatient({ ...old, fullName, cancerStages, ...upgrade });
-              }
-            }
-            App.render();
-          }
-        }, "Load 10 sample patients"),
-        el("button", {
-          type: "button", class: "secondary",
-          onclick: async () => {
-            // The same name can belong to different cancers, so compare both.
-            const key = t => `${t.name}|${t.cancerTypeIds}`;
-            const saved = new Map((await storage.listTreatments()).map(t => [key(t), t]));
-            const addedAt = new Date().toISOString();
-            for (const treatment of App.reviewTreatments) {
-              const old = saved.get(key(treatment));
-              if (!old) await storage.saveTreatment({ ...treatment, addedAt });
-              // Entries saved by an earlier version get the missing fields, and keep everything else.
-              else if (!old.treatmentTypes || old.sourceUrl === undefined || old.efficacy === undefined) {
-                const { treatmentTypes, sourceUrl, efficacy, description } = treatment;
-                // Efficacy figures moved out of the description, so that is replaced once too.
-                await storage.saveTreatment({ treatmentTypes, sourceUrl, ...old,
-                  ...(old.efficacy === undefined && { efficacy, description }) });
-              }
-            }
-            App.render();
-          }
-        }, "Load treatments from the review"))),
       list("Patients", patients,
         p => `${p.fullName} · ${App.logic.formatDob(p.dob)} · ${App.cancerNames(p.cancerTypeIds)}`,
         "#/admin/patient", id => storage.deletePatient(id)),
@@ -94,15 +38,17 @@
         "#/admin/treatment", id => storage.deleteTreatment(id)),
       el("section", { class: "card" },
         el("h2", null, "Start over"),
-        el("p", { class: "muted" }, "Deletes all patients and treatments saved in this browser."),
+        el("p", { class: "muted" }, App.config.storage === "memory"
+          ? "Changes are not saved: reloading the page restores the original lists."
+          : "Changes are saved in this browser."),
         el("button", {
           type: "button", class: "danger",
           onclick: async () => {
-            if (!confirm("Delete all patients and treatments?")) return;
+            if (!confirm("Discard all changes and restore the original lists?")) return;
             await storage.reset();
             App.render();
           }
-        }, "Delete all data"))
+        }, "Restore original lists"))
     ];
   };
 

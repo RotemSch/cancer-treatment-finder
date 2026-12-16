@@ -1,2 +1,3 @@
-// Where data is kept. Only "browser" (localStorage) exists so far.
-window.App = { config: { storage: "browser", showNewBadge: false }, storageAdapters: {}, views: {} };
+// "memory": lists come from the data files and changes are not kept.
+// "browser": the same starting lists, with changes saved in localStorage.
+window.App = { config: { storage: "memory", showNewBadge: false }, storageAdapters: {}, views: {} };
