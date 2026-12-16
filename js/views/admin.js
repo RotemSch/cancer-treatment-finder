@@ -79,7 +79,11 @@
       location.hash = "#/patient";
     };
     const stageInputs = App.seed.cancerTypes.map(c => {
-      const input = el("input", { type: "text", autocomplete: "off" });
+      // A stage saved earlier in other words stays selectable, so editing does not lose it.
+      const saved = ((existing && existing.cancerStages) || {})[c.id];
+      const options = saved && !c.stages.includes(saved) ? [...c.stages, saved] : c.stages;
+      const input = el("select", null, el("option", { value: "" }, "Not known"),
+        options.map(stage => el("option", { value: stage }, stage)));
       return { id: c.id, input, field: el("label", { hidden: true }, `Stage of ${c.name.toLowerCase()}`, input) };
     });
     const previous = el("textarea", { rows: 4 });
@@ -140,7 +144,7 @@
           return say("A patient with this name and date of birth already exists.", "error");
         }
         const cancerStages = Object.fromEntries(stageInputs
-          .filter(s => cancerTypeIds.includes(s.id)).map(s => [s.id, s.input.value.trim()]));
+          .filter(s => cancerTypeIds.includes(s.id)).map(s => [s.id, s.input.value]));
         const previousTreatments = previous.value.split("\n").map(line => line.trim()).filter(Boolean);
         const previousSurgeries = surgeryRows
           .map(row => ({ name: row.name.value, eye: row.eye.value, year: row.year.value.trim() }))

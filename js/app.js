@@ -17,7 +17,7 @@
     const view = document.getElementById("view");
     try {
       // An edit page adds the record id: #/admin/patient/<id>
-      const [, path, id] = location.hash.match(/^(#\/admin\/(?:patient|treatment))\/(\w+)$/) || [null, location.hash];
+      const [, path, id] = location.hash.match(/^(#\/admin\/(?:patient|treatment))\/([\w-]+)$/) || [null, location.hash];
       const nodes = await App.views[routes[path] || "login"](id);
       if (run === latest) view.replaceChildren(...nodes.filter(Boolean)); // optional parts may be null
     } catch (error) {
