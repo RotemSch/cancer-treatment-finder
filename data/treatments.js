@@ -1,4 +1,4 @@
-// Treatments taken from "Ocular Cancers: full draft" (read 2026-12-16). Loaded from the Admin page.
+// Treatments taken from "Ocular Cancers: full draft" (rechecked against revision 257). Loaded from the Admin page.
 // Age group is the typical patient age in that review, not an eligibility rule.
 // "Approved" on long-established treatments means established practice as the review describes it.
 (function () {
@@ -58,9 +58,9 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12299372/",
         "Two children free of disease for over 4 years on naxitamab; some remissions over 2 years on dinutuximab beta, with relapses."],
       ["Intensive multimodality therapy (ARET0321)", ["Chemotherapy", "Radiation"], "Phase 3", "Spread outside the eye (stages II to IV)",
-        "Chemotherapy and radiation, plus stem cell transplant for distant spread. Significant toxicity.", "",
+        "Chemotherapy and radiation, plus stem cell transplant for distant spread. Significant toxicity; two children died of infection.", "",
         "https://doi.org/10.1200/JCO.21.02337",
-        "1-year event-free survival: 88.1% for stages II to III, 82.6% for stage IVa, 28.3% for stage IVb."]
+        "1-year event-free survival: 88.1% for stages II to III, 82.6% for stage IVa, 28.3% for stage IVb or trilateral disease."]
     ]),
 
     // Uveal melanoma
@@ -97,15 +97,15 @@
       ["Melphalan liver perfusion", ["Chemotherapy"], "Phase 3", "Metastatic disease in the liver",
         "High-dose chemotherapy sent only to the liver.", "",
         "https://doi.org/10.1038/s41572-020-0158-0",
-        "Phase III trial (93 patients): better response and disease control, no proven survival benefit."],
+        "Phase III trial (93 patients): better responses and disease control than the best alternative care; no effect on survival shown."],
       ["Tumor-infiltrating lymphocyte (TIL) therapy", ["Immunotherapy"], unknown, "Metastatic disease",
-        "All patients had severe side effects and one died.", "",
+        "All patients had severe side effects and one died of sepsis.", "",
         "https://doi.org/10.1038/s41572-020-0158-0",
-        "7 of 20 tumors shrank in one study."],
-      ["Tebentafusp", ["Immunotherapy"], "Approved", "Metastatic disease",
-        "Steers the patient's T cells to melanoma cells. Approved in January 2022.", "",
-        "https://doi.org/10.1038/s41571-022-00714-1",
-        "Not stated in source"],
+        "Tumors shrank in 7 of 20 patients in one study."],
+      ["Tebentafusp", ["Immunotherapy"], "Approved", "Metastatic disease, only with tissue type HLA-A*02:01",
+        "Steers the patient's T cells to melanoma cells. Approved in January 2022. Side effects (rash, fever, low blood pressure, liver test changes) are usually mild or moderate.", "",
+        "https://doi.org/10.1056/NEJMoa2304753",
+        "Phase III trial (378 patients): median survival 21.6 months compared with 16.9 months on comparison drugs; 27% compared with 18% alive at 3 years."],
       ["Combined immunotherapy (ipilimumab with nivolumab)", ["Immunotherapy"], unknown, "Metastatic disease",
         "Side effects include colitis, skin and hormone problems.", "",
         "https://doi.org/10.3892/etm.2021.10863",
@@ -125,7 +125,7 @@
       ["Intravitreal methotrexate", ["Chemotherapy"], "Approved", "Disease in the eye",
         "Repeated injections into the eye over about a year.", "",
         "https://doi.org/10.1038/eye.2012.250",
-        "Not shown to be better or worse than radiation."]
+        "Remission after an average of 6.4 injections in a 10-year study; not shown to be better or worse than radiation."]
     ]),
     ...group("type-c", adult, [
       ["ZR-MTX with intravitreal methotrexate and zanubrutinib maintenance", ["Chemotherapy", "Targeted therapy", "Immunotherapy"], "Phase 2",
@@ -135,8 +135,8 @@
         "No results yet; expected October 2027."],
       ["Intravitreal rituximab", ["Immunotherapy"], unknown, "Disease in the eye",
         "May be less toxic than methotrexate.", "",
-        "https://doi.org/10.1038/eye.2012.250",
-        "Not stated in source"]
+        "https://doi.org/10.1016/j.survophthal.2013.12.001",
+        "Early reports: lymphoma first cleared from the eye, but later relapsed."]
     ]),
 
     // Intraocular medulloepithelioma
@@ -171,7 +171,7 @@
         "Single case report.",
         "A radioactive plaque is placed over the tumor, followed by regular eye injections.",
         "https://doi.org/10.1016/j.ajoc.2026.102692",
-        "One child: tumor shrank 46.2%, eye kept, no spread after 6 years; vision fell from 20/20 to 20/63."]
+        "One child: tumor thickness fell 46.2%, eye kept, no spread after 6 years; vision fell from 20/20 to 20/63."]
     ])
   ];
 })();
