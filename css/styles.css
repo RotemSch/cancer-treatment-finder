@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f5f7fa; color: #1c2733; line-height: 1.5; }
+header { display: flex; justify-content: space-between; padding: 12px 24px; background: #1f4e79; }
+header a { color: #fff; text-decoration: none; }
+.brand { font-weight: 600; }
+.notice { margin: 0; padding: 6px 24px; background: #fff4ce; font-size: 0.85rem; text-align: center; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+.card { background: #fff; border: 1px solid #dde3ea; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+h1 { font-size: 1.4rem; margin-top: 0; }
+h2 { font-size: 1.1rem; }
+h3 { font-size: 1rem; margin: 0 0 4px; }
+label { display: block; margin-bottom: 12px; }
+input[type=text], input[type=date], input[type=url], select, textarea {
+  display: block; width: 100%; padding: 8px; margin-top: 4px; font: inherit; border: 1px solid #b7c2ce; border-radius: 6px; }
+fieldset { border: 1px solid #dde3ea; border-radius: 6px; margin: 0 0 12px; }
+fieldset label { display: inline-block; margin: 0 16px 0 0; }
+button { font: inherit; padding: 8px 16px; border: 0; border-radius: 6px; background: #1f4e79; color: #fff; cursor: pointer; }
+button.secondary { background: #e3e8ee; color: #1c2733; }
+button.danger { background: #b42318; }
+.treatments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.treatments .card { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .treatments { grid-template-columns: 1fr; } }
+.surgery-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.surgery-row select { width: auto; flex: 1; margin: 0; }
+.surgery-row input[type=text] { width: 6em; margin: 0; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid #eef1f4; }
+.buttons { display: flex; gap: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 10px; background: #1a7f37; color: #fff; font-size: 0.75rem; }
+[hidden] { display: none !important; }
+.clickable { cursor: pointer; }
+.treatments h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+.muted { color: #5b6875; font-size: 0.9rem; }
+.error { color: #b42318; }
+.success { color: #1a7f37; }
